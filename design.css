@@ -190,3 +190,8 @@ body.dark{--av-cash-balance:#b5c9e2}
 .av-chart-legend i.av-margin-dash{border-top-style:dashed;border-color:var(--av-management)}
 .av-chart-legend i.av-arrival-key{width:0;height:12px;border:0;border-inline-start:2px dashed var(--av-management)}
 .av-cash-balance-kpi{margin-top:8px}
+
+#avera-owner .av-trade-settlements table.data-table{min-width:0;width:100%}
+#avera-owner .av-trade-settlements :is(th,td){padding:6px 3px;font-size:12px;white-space:normal}
+#avera-owner .av-trade-settlements :is(th,td):nth-child(n+2){text-align:right}
+#avera-owner .av-trade-settlements td:nth-child(n+2){white-space:nowrap}

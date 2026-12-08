@@ -991,6 +991,20 @@ window.AVERA_OVERVIEW_SERIES = {
       "20.11.2026",
       "",
       false
+    ],
+    [
+      "2026-11-27",
+      99.0,
+      "27.11.2026",
+      "",
+      false
+    ],
+    [
+      "2026-12-04",
+      99.0,
+      "04.12.2026",
+      "",
+      false
     ]
   ],
   "occupied": [
@@ -1012,6 +1026,20 @@ window.AVERA_OVERVIEW_SERIES = {
       "2026-11-20",
       66.46,
       "20.11.2026",
+      "",
+      false
+    ],
+    [
+      "2026-11-27",
+      67.46,
+      "27.11.2026",
+      "",
+      false
+    ],
+    [
+      "2026-12-04",
+      67.46,
+      "04.12.2026",
       "",
       false
     ]
@@ -1271,6 +1299,41 @@ window.AVERA_OVERVIEW_SERIES = {
       3917799.24,
       "1–19.11.2026",
       "ДДС за 1–19 ноября 2026",
+      true
+    ],
+    [
+      "2026-11-26",
+      738628.68,
+      "1–26.11.2026",
+      "ДДС за 1–26 ноября 2026",
+      true
+    ],
+    [
+      "2026-11-27",
+      443026.36,
+      "27.11.2026 · оперативный остаток",
+      "Сообщено Сергеем 27.11.2026",
+      true
+    ],
+    [
+      "2026-11-30",
+      16942087.69,
+      "30.11.2026",
+      "ДДС",
+      false
+    ],
+    [
+      "2026-12-03",
+      7190251.01,
+      "03.12.2026",
+      "ДДС",
+      true
+    ],
+    [
+      "2026-12-08",
+      646616.44,
+      "08.12.2026 · оперативный остаток",
+      "Оперативные данные на 08.12.2026",
       true
     ]
   ],
@@ -1675,6 +1738,13 @@ window.AVERA_OVERVIEW_SERIES = {
       "10.2026",
       "",
       false
+    ],
+    [
+      "2026-11-30",
+      246500000,
+      "30.11.2026",
+      "Получено минус погашено по ДДС",
+      false
     ]
   ],
   "loanReceipts": [
@@ -1746,6 +1816,13 @@ window.AVERA_OVERVIEW_SERIES = {
       2000000,
       "02.2026",
       "",
+      false
+    ],
+    [
+      "2026-11-30",
+      16500000,
+      "30.11.2026",
+      "Получение кредитов и займов по ДДС",
       false
     ]
   ],
@@ -1958,6 +2035,20 @@ window.AVERA_OVERVIEW_SERIES = {
       -13723220.93,
       "1–19.11.2026",
       "ДДС за 1–19 ноября 2026",
+      true
+    ],
+    [
+      "2026-11-26",
+      -16902391.49,
+      "1–26.11.2026",
+      "ДДС за 1–26 ноября 2026",
+      true
+    ],
+    [
+      "2026-12-03",
+      -9751836.68,
+      "1–03.12.2026",
+      "ДДС за 1–3 декабря",
       true
     ]
   ],
@@ -2694,6 +2785,338 @@ window.AVERA_OVERVIEW_SERIES = {
           "vacantPayroll": 15000.0
         }
       ]
+    },
+    {
+      "date": "2026-11-27",
+      "source": "Штатная_расстановка_27.11.2026.xlsx",
+      "sha256": "e2f7204749f66343200634c16bfdaf84cbca39cc6084ae320c27a332c71e8fc1",
+      "planned": 99.0,
+      "occupied": 67.46,
+      "vacant": 31.54,
+      "scheduledPayroll": 14652185.88,
+      "occupiedPayroll": 10615305.75,
+      "vacantPayroll": 4036880.13,
+      "departments": [
+        {
+          "name": "Дирекция",
+          "planned": 4.5,
+          "occupied": 3.71,
+          "vacant": 0.79,
+          "scheduledPayroll": 1701975.5,
+          "occupiedPayroll": 1543975.5,
+          "vacantPayroll": 158000.0
+        },
+        {
+          "name": "Отдел продаж и маркетинга",
+          "planned": 3.0,
+          "occupied": 2.0,
+          "vacant": 1.0,
+          "scheduledPayroll": 402301.0,
+          "occupiedPayroll": 264369.0,
+          "vacantPayroll": 137932.0
+        },
+        {
+          "name": "Отдел кадров",
+          "planned": 1.5,
+          "occupied": 1.5,
+          "vacant": 0.0,
+          "scheduledPayroll": 129943.0,
+          "occupiedPayroll": 129943.0,
+          "vacantPayroll": 0.0
+        },
+        {
+          "name": "Конструкторско-технологический отдел",
+          "planned": 9.0,
+          "occupied": 5.75,
+          "vacant": 3.25,
+          "scheduledPayroll": 1530689.0,
+          "occupiedPayroll": 1040235.25,
+          "vacantPayroll": 490453.75
+        },
+        {
+          "name": "Отдел закупок",
+          "planned": 2.0,
+          "occupied": 1.0,
+          "vacant": 1.0,
+          "scheduledPayroll": 229932.0,
+          "occupiedPayroll": 137932.0,
+          "vacantPayroll": 92000.0
+        },
+        {
+          "name": "Отдел технического контроля",
+          "planned": 3.0,
+          "occupied": 1.0,
+          "vacant": 2.0,
+          "scheduledPayroll": 321887.0,
+          "occupiedPayroll": 92000.0,
+          "vacantPayroll": 229887.0
+        },
+        {
+          "name": "Бухгалтерия",
+          "planned": 4.0,
+          "occupied": 3.0,
+          "vacant": 1.0,
+          "scheduledPayroll": 609199.0,
+          "occupiedPayroll": 436784.0,
+          "vacantPayroll": 172415.0
+        },
+        {
+          "name": "Администрация",
+          "planned": 1.0,
+          "occupied": 0.0,
+          "vacant": 1.0,
+          "scheduledPayroll": 91955.0,
+          "occupiedPayroll": 0.0,
+          "vacantPayroll": 91955.0
+        },
+        {
+          "name": "Производство",
+          "planned": 11.0,
+          "occupied": 8.0,
+          "vacant": 3.0,
+          "scheduledPayroll": 1689694.0,
+          "occupiedPayroll": 1229889.0,
+          "vacantPayroll": 459805.0
+        },
+        {
+          "name": "Механический цех",
+          "planned": 33.5,
+          "occupied": 23.0,
+          "vacant": 10.5,
+          "scheduledPayroll": 4138192.5,
+          "occupiedPayroll": 2942559.0,
+          "vacantPayroll": 1195633.5
+        },
+        {
+          "name": "Сварочный цех",
+          "planned": 14.0,
+          "occupied": 10.0,
+          "vacant": 4.0,
+          "scheduledPayroll": 2252924.88,
+          "occupiedPayroll": 1667174.0,
+          "vacantPayroll": 585750.88
+        },
+        {
+          "name": "Окрасочный цех",
+          "planned": 2.0,
+          "occupied": 0.0,
+          "vacant": 2.0,
+          "scheduledPayroll": 229886.0,
+          "occupiedPayroll": 0.0,
+          "vacantPayroll": 229886.0
+        },
+        {
+          "name": "Формовочный цех",
+          "planned": 6.0,
+          "occupied": 6.0,
+          "vacant": 0.0,
+          "scheduledPayroll": 825846.0,
+          "occupiedPayroll": 825846.0,
+          "vacantPayroll": 0.0
+        },
+        {
+          "name": "Склад",
+          "planned": 2.0,
+          "occupied": 1.0,
+          "vacant": 1.0,
+          "scheduledPayroll": 183910.0,
+          "occupiedPayroll": 91955.0,
+          "vacantPayroll": 91955.0
+        },
+        {
+          "name": "Отдел охраны труда",
+          "planned": 1.0,
+          "occupied": 0.5,
+          "vacant": 0.5,
+          "scheduledPayroll": 172414.0,
+          "occupiedPayroll": 86207.0,
+          "vacantPayroll": 86207.0
+        },
+        {
+          "name": "Энергетическая служба",
+          "planned": 0.5,
+          "occupied": 0.0,
+          "vacant": 0.5,
+          "scheduledPayroll": 15000.0,
+          "occupiedPayroll": 0.0,
+          "vacantPayroll": 15000.0
+        },
+        {
+          "name": "Отдел документационного обеспечения",
+          "planned": 1.0,
+          "occupied": 1.0,
+          "vacant": 0.0,
+          "scheduledPayroll": 126437.0,
+          "occupiedPayroll": 126437.0,
+          "vacantPayroll": 0.0
+        }
+      ]
+    },
+    {
+      "date": "2026-12-04",
+      "source": "Штатная_расстановка_04.12.2026.xlsx",
+      "sha256": "084684eef1bee51f0ee5ba71ab2a8e96e1325f57364e9b9c799fd40680f657c0",
+      "planned": 99.0,
+      "occupied": 67.46,
+      "vacant": 31.54,
+      "scheduledPayroll": 14675173.88,
+      "occupiedPayroll": 10638293.75,
+      "vacantPayroll": 4036880.13,
+      "departments": [
+        {
+          "name": "Дирекция",
+          "planned": 4.5,
+          "occupied": 3.71,
+          "vacant": 0.79,
+          "scheduledPayroll": 1701975.5,
+          "occupiedPayroll": 1543975.5,
+          "vacantPayroll": 158000.0
+        },
+        {
+          "name": "Отдел продаж и маркетинга",
+          "planned": 3.0,
+          "occupied": 2.0,
+          "vacant": 1.0,
+          "scheduledPayroll": 402301.0,
+          "occupiedPayroll": 264369.0,
+          "vacantPayroll": 137932.0
+        },
+        {
+          "name": "Отдел кадров",
+          "planned": 1.5,
+          "occupied": 1.5,
+          "vacant": 0.0,
+          "scheduledPayroll": 129943.0,
+          "occupiedPayroll": 129943.0,
+          "vacantPayroll": 0.0
+        },
+        {
+          "name": "Конструкторско-технологический отдел",
+          "planned": 9.0,
+          "occupied": 5.75,
+          "vacant": 3.25,
+          "scheduledPayroll": 1530689.0,
+          "occupiedPayroll": 1040235.25,
+          "vacantPayroll": 490453.75
+        },
+        {
+          "name": "Отдел закупок",
+          "planned": 2.0,
+          "occupied": 1.0,
+          "vacant": 1.0,
+          "scheduledPayroll": 229932.0,
+          "occupiedPayroll": 137932.0,
+          "vacantPayroll": 92000.0
+        },
+        {
+          "name": "Отдел технического контроля",
+          "planned": 3.0,
+          "occupied": 1.0,
+          "vacant": 2.0,
+          "scheduledPayroll": 321887.0,
+          "occupiedPayroll": 92000.0,
+          "vacantPayroll": 229887.0
+        },
+        {
+          "name": "Бухгалтерия",
+          "planned": 4.0,
+          "occupied": 3.0,
+          "vacant": 1.0,
+          "scheduledPayroll": 609199.0,
+          "occupiedPayroll": 436784.0,
+          "vacantPayroll": 172415.0
+        },
+        {
+          "name": "Администрация",
+          "planned": 1.0,
+          "occupied": 0.0,
+          "vacant": 1.0,
+          "scheduledPayroll": 91955.0,
+          "occupiedPayroll": 0.0,
+          "vacantPayroll": 91955.0
+        },
+        {
+          "name": "Производство",
+          "planned": 11.0,
+          "occupied": 8.0,
+          "vacant": 3.0,
+          "scheduledPayroll": 1689694.0,
+          "occupiedPayroll": 1229889.0,
+          "vacantPayroll": 459805.0
+        },
+        {
+          "name": "Механический цех",
+          "planned": 33.5,
+          "occupied": 23.0,
+          "vacant": 10.5,
+          "scheduledPayroll": 4138192.5,
+          "occupiedPayroll": 2942559.0,
+          "vacantPayroll": 1195633.5
+        },
+        {
+          "name": "Сварочный цех",
+          "planned": 14.0,
+          "occupied": 10.0,
+          "vacant": 4.0,
+          "scheduledPayroll": 2252924.88,
+          "occupiedPayroll": 1667174.0,
+          "vacantPayroll": 585750.88
+        },
+        {
+          "name": "Окрасочный цех",
+          "planned": 2.0,
+          "occupied": 0.0,
+          "vacant": 2.0,
+          "scheduledPayroll": 229886.0,
+          "occupiedPayroll": 0.0,
+          "vacantPayroll": 229886.0
+        },
+        {
+          "name": "Формовочный цех",
+          "planned": 6.0,
+          "occupied": 6.0,
+          "vacant": 0.0,
+          "scheduledPayroll": 825846.0,
+          "occupiedPayroll": 825846.0,
+          "vacantPayroll": 0.0
+        },
+        {
+          "name": "Склад",
+          "planned": 2.0,
+          "occupied": 1.0,
+          "vacant": 1.0,
+          "scheduledPayroll": 206898.0,
+          "occupiedPayroll": 114943.0,
+          "vacantPayroll": 91955.0
+        },
+        {
+          "name": "Отдел охраны труда",
+          "planned": 1.0,
+          "occupied": 0.5,
+          "vacant": 0.5,
+          "scheduledPayroll": 172414.0,
+          "occupiedPayroll": 86207.0,
+          "vacantPayroll": 86207.0
+        },
+        {
+          "name": "Энергетическая служба",
+          "planned": 0.5,
+          "occupied": 0.0,
+          "vacant": 0.5,
+          "scheduledPayroll": 15000.0,
+          "occupiedPayroll": 0.0,
+          "vacantPayroll": 15000.0
+        },
+        {
+          "name": "Отдел документационного обеспечения",
+          "planned": 1.0,
+          "occupied": 1.0,
+          "vacant": 0.0,
+          "scheduledPayroll": 126437.0,
+          "occupiedPayroll": 126437.0,
+          "vacantPayroll": 0.0
+        }
+      ]
     }
   ],
   "contractAnalysisSnapshots": [
@@ -3120,5 +3543,59 @@ window.AVERA_OVERVIEW_SERIES = {
     "status": "Предварительный расчёт: два договора не включены в маржинальность",
     "source": "Два скрина Сергея: договоры и маржинальность",
     "observedOn": "2026-11-25"
-  }
+  },
+  "tradeSettlementsHistory": [
+    {
+      "from": "2026-11-20",
+      "to": "2026-11-26",
+      "rows": [
+        {
+          "label": "Долг покупателей",
+          "opening": 4537400.0,
+          "closing": 4537400.0
+        },
+        {
+          "label": "Полученные авансы",
+          "opening": 145073700.0,
+          "closing": 145073700.0
+        },
+        {
+          "label": "Долг поставщикам",
+          "opening": 57316696.0,
+          "closing": 57394496.0
+        },
+        {
+          "label": "Выданные авансы",
+          "opening": 9487888.0,
+          "closing": 9592243.0
+        }
+      ]
+    },
+    {
+      "from": "2026-11-27",
+      "to": "2026-12-03",
+      "rows": [
+        {
+          "label": "Долг покупателей",
+          "opening": 4537400.0,
+          "closing": 4540280.0
+        },
+        {
+          "label": "Полученные авансы",
+          "opening": 149573700.0,
+          "closing": 149573700.0
+        },
+        {
+          "label": "Долг поставщикам",
+          "opening": 57771574.0,
+          "closing": 57567114.0
+        },
+        {
+          "label": "Выданные авансы",
+          "opening": 9530079.0,
+          "closing": 10957878.0
+        }
+      ]
+    }
+  ]
 };

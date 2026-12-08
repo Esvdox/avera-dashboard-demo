@@ -227,7 +227,7 @@ function seriesPoints(key, unit, fullHistory = false) {
     .map(([day, value, label, basis, partial]) => [label, value * scale, day, partial, basis]);
 }
 
-function summaryCard({id, icon, label, route, unit, points, note = '', value, secondary = [], options, change = '', lineLabels}) {
+function summaryCard({id, icon, label, route, unit, points, note = '', value, secondary = [], options, change = '', lineLabels, controls = ''}) {
   const last = points.at(-1);
   const displayed = value ?? (last ? fmt(last[1]) + ' ' + unit : 'НД');
   const description = note === null ? null : note || (last ? last[0] : 'Нет среза в выбранном периоде');
@@ -236,7 +236,7 @@ function summaryCard({id, icon, label, route, unit, points, note = '', value, se
     (secondary.length ? '<span><i class="av-series-dash" aria-hidden="true"></i>Пунктир — ' + safe(lineLabels[1]) + '</span>' : '') +
     '</div>' : '';
   return card(icon, label, displayed, description, route,
-    overviewChart(id, points, label + ', ' + unit, fmt, secondary, options) + legend, change, '');
+    overviewChart(id, points, label + ', ' + unit, fmt, secondary, options) + legend, change, controls);
 }
 
 function statusCard(icon, label, value, note, route) {
@@ -263,6 +263,9 @@ function cashDelta(points, subject, periodLabel) {
     safe(change) + '</span>';
 }
 
+const stampDay = day => day.split('-').reverse().join('.');
+const rubles = value => value.toLocaleString('ru-RU', {maximumFractionDigits:2});
+
 function cashMovementCard() {
   const history = seriesPoints('netCashFlow', cashUnit, true);
   const secondaryHistory = seriesPoints('cash', cashUnit, true);
@@ -272,8 +275,8 @@ function cashMovementCard() {
   const change = cashDelta(points, 'поток', ([period]) => period);
   const balanceChange = cashDelta(balances, 'остаток', ([,,day]) => day.split('-').reverse().join('.'));
   const balanceKpi = balance ? `<div class="av-cash-balance-kpi">
-    <div class="av-label">Остаток на отчётную дату</div>
-    <div class="av-number av-kpi-values"><span>${safe(fmt(balance[1]) + ' ' + cashUnit)}</span>${balanceChange}</div>
+    <div class="av-label">Остаток на ${safe(stampDay(balance[2]))}${balance[0].includes('оперативный') ? ' · оперативный' : ''}</div>
+    <div class="av-number av-kpi-values"><span>${safe(rubles(balance[1] * 1e6) + ' ₽')}</span>${balanceChange}</div>
   </div>` : '';
   const legend = history.length || secondaryHistory.length ? '<div class="av-cash-legend av-chart-legend">' +
     (history.length ? '<span><i aria-hidden="true"></i>Чистый денежный поток за период</span>' : '') +
@@ -281,7 +284,7 @@ function cashMovementCard() {
     (dateInRange(arrivalDay) ? '<span><i class="av-arrival-key" aria-hidden="true"></i>' + arrivalLabel + '</span>' : '') +
     '</div>' : '';
   const label = 'Чистый денежный поток и остатки на счетах';
-  return card('wallet', label, last ? fmt(last[1]) + ' ' + cashUnit : 'НД', null, 'finance',
+  return card('wallet', label, last ? fmt(last[1]) + ' ' + cashUnit : 'НД', last?.[3] ? last[0] : null, 'finance',
     overviewChart('netCashFlow', points, label + ', ' + cashUnit, fmt, balances,
       {history, secondaryHistory, connectPartialPeriods:true, compactSecondary:true, secondaryColor:'var(--av-cash-balance)', arrivalGuide:true}) + legend, change, balanceKpi);
 }
@@ -382,9 +385,22 @@ function balanceCard() {
   const secondary = seriesPoints('receivables', cashUnit);
   const latest = points.at(-1);
   const receive = latest && secondary.find(point => point[2] === latest[2]);
+  const snapshot = window.AVERA_OVERVIEW_SERIES.tradeSettlementsHistory
+    .filter(period => dateInRange(period.to)).at(-1);
+  let controls = '';
+  if (snapshot) {
+    const compare = dateInRange(snapshot.from);
+    const rows = snapshot.rows.map(({label, opening, closing}) => {
+      const delta = closing - opening;
+      return [safe(label), rubles(closing), ...(compare ? [(delta > 0 ? '+' : '') + rubles(delta)] : [])];
+    });
+    controls = '<div class="av-cash-balance-kpi av-trade-settlements"><div class="av-label">Расчёты по договорам на ' +
+      stampDay(snapshot.to) + '</div>' + table(['Показатель', 'Остаток, ₽',
+        ...(compare ? ['К началу ' + stampDay(snapshot.from) + ', ₽'] : [])], rows) + '</div>';
+  }
   return summaryCard({id:'balances', icon:'wallet', label:'Кредиторская и дебиторская задолженность', route:'finance',
     unit:cashUnit, points, secondary, value:latest && receive ? fmt(latest[1]) + ' / ' + fmt(receive[1]) + ' ' + cashUnit : undefined,
-    note:null, lineLabels:['кредиторская задолженность','дебиторская задолженность']});
+    controls, note:latest ? 'По бухгалтерскому балансу на ' + stampDay(latest[2]) : null, lineLabels:['кредиторская задолженность','дебиторская задолженность']});
 }
 
 function loanCard() {
@@ -454,14 +470,14 @@ window.renderStaffingSnapshot = function () {
   const stamp = value => value.split('-').reverse().join('.');
   const signed = value => (value > 0 ? '+' : value < 0 ? '−' : '') + fmt(Math.abs(value));
   const delta = key => previous ? signed(latest[key] - previous[key]) + ' к ' + stamp(previous.date) : 'Первый срез';
-  const money = value => Number.isFinite(value) ? fmt(value / 1000000) + ' млн ₽' : 'НД';
+  const money = value => Number.isFinite(value) ? rubles(value) + ' ₽' : 'НД';
   const prior = new Map((previous?.departments || []).map(row => [row.name, row]));
   return panel('Штатная расстановка · ' + stamp(latest.date),
     summary([
       ['Всего ставок',fmt(latest.planned),delta('planned')],
       ['Занято ставок',fmt(latest.occupied),delta('occupied')],
       ['Свободно ставок',fmt(latest.vacant),delta('vacant')],
-      ['Плановый ФОТ',money(latest.scheduledPayroll),previous ? signed((latest.scheduledPayroll - previous.scheduledPayroll) / 1000000) + ' млн ₽ к ' + stamp(previous.date) : 'Первый срез']
+      ['Плановый ФОТ',money(latest.scheduledPayroll),previous ? (latest.scheduledPayroll > previous.scheduledPayroll ? '+' : '') + money(latest.scheduledPayroll - previous.scheduledPayroll) + ' к ' + stamp(previous.date) : 'Первый срез']
     ]) + '<p class="hint">Ставки учитывают доли занятости; это не число сотрудников. Плановый ФОТ — сумма из штатной расстановки, не фактические начисления. ФОТ занятых ставок: ' + money(latest.occupiedPayroll) + '; свободных: ' + money(latest.vacantPayroll) + '.</p>') +
     panel('История штатной расстановки',table(['Дата','Всего ставок','Занято','Свободно','Плановый ФОТ, млн ₽'],
       snapshots.map(row => [stamp(row.date),fmt(row.planned),fmt(row.occupied),fmt(row.vacant),fmt(row.scheduledPayroll / 1000000)]))) +
