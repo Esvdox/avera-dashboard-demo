@@ -86,7 +86,7 @@ function overviewChart(id, points, unit, format = fmt, secondary = [], options =
   const zero = y(0);
   const color = value => value < 0 ? 'var(--av-profit-loss)' : 'var(--accent)';
   const toMark = ([label, value, day, partial]) => ({
-    label, value, partial, x: x(coordinate(day)), y: y(value)
+    label, value, partial, step: options.stepDays?.has(day), x: x(coordinate(day)), y: y(value)
   });
   const marks = points.map(toMark);
   const fullMarks = options.history ? geometry(primarySeries).map(toMark) : marks;
@@ -125,7 +125,7 @@ function overviewChart(id, points, unit, format = fmt, secondary = [], options =
       const previous = curveMarks[after - 1];
       const next = curveMarks[after];
       const t = (arrivalX - previous.x) / (next.x - previous.x);
-      arrivalY = previous.y + (next.y - previous.y) * t * t * (3 - 2 * t);
+      arrivalY = next.step ? previous.y : previous.y + (next.y - previous.y) * t * t * (3 - 2 * t);
     }
     if (curveMarks.length > 1 && last.x > arrivalX) {
       const key = clip('management');
@@ -186,6 +186,7 @@ function smoothCurve(marks) {
   return marks.map((mark, i) => {
     if (!i) return `M${mark.x} ${mark.y}`;
     const previous = marks[i - 1];
+    if (mark.step) return `H${mark.x} V${mark.y}`;
     const third = (mark.x - previous.x) / 3;
     return `C${previous.x + third} ${previous.y} ${mark.x - third} ${mark.y} ${mark.x} ${mark.y}`;
   }).join(' ');
@@ -406,9 +407,19 @@ function balanceCard() {
 function loanCard() {
   const points = seriesPoints('loanCash', cashUnit);
   const receipts = seriesPoints('loanReceipts', cashUnit);
+  const byDay = new Map(receipts.map(receipt => [receipt[2], receipt]));
+  // Старые строки содержат суммы за месяц. Точная дата есть у отдельных поступлений.
+  const datedReceipts = receipts.filter(([period,, day]) => period === stampDay(day));
+  const last = receipts.at(-1);
+  const receiptLabel = ([period, amount]) => period + ' · Поступление займов +' + fmt(amount) + ' ' + cashUnit;
+  const chartPoints = points.map(point => {
+    const receipt = byDay.get(point[2]);
+    return receipt ? [receiptLabel(receipt) + ' · Накоплено', ...point.slice(1)] : point;
+  });
   return summaryCard({id:'loan-cash', icon:'wallet', label:'Займы · накопленное движение по ДДС', route:'finance',
-    unit:cashUnit, points, options:{markerDays:new Set(receipts.map(point=>point[2]))},
-    note:points.length ? 'Получено минус погашено · точки — месяцы с поступлениями (' + receipts.length + ')' : ''});
+    unit:cashUnit, points:chartPoints,
+    options:{markerDays:new Set(byDay.keys()), stepDays:new Set(datedReceipts.map(point => point[2]))},
+    note:last ? receiptLabel(last) : points.length ? 'Получено минус погашено' : ''});
 }
 
 function productsCard() {
